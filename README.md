@@ -1,10 +1,10 @@
-# Coriander
+<p align="center">
+  <img src="assets/icon.png" alt="Coriander leaf" width="300">
+</p>
 
-![Coriander banner with a green leaf and white wordmark](assets/banner.png)
+<h1 align="center">Coriander</h1>
 
-Coriander is an 11-skill toolkit for Codex and Claude Code. It helps one
-coding agent plan and build features, debug from evidence, compare designs,
-review changes, and check release readiness.
+<p align="center">11 skills for building, designing, and shipping with Codex and Claude Code.</p>
 
 ## Install
 
