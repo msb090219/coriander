@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coriander",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Robust, focused software development with one coding agent.",
   "author": {"name": "Coriander contributors"},
   "extensions": {
