@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Review"
+  short_description: "Review a change for risks and unnecessary complexity"
+  default_prompt: "Use $review to review this change and report actionable findings."

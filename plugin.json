@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "coriander",
+  "version": "0.1.0",
+  "description": "Robust, focused software development with one coding agent.",
+  "author": {"name": "Coriander contributors"},
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Coriander",
+        "shortDescription": "Single-agent development, review, and interface design",
+        "longDescription": "Workflows for planning and implementation, debugging, project onboarding, lasting corrections, mapping complex behavior, change review, release readiness, interface design, and user walkthroughs. No hooks, external services, or automatic delegation.",
+        "category": "Productivity"
+      }
+    }
+  }
+}

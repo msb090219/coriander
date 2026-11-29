@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Debug"
+  short_description: "Reproduce a bug, fix its cause, and verify"
+  default_prompt: "Use $debug to investigate and fix this bug with regression evidence."

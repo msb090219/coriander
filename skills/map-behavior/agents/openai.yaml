@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Map behavior"
+  short_description: "Map a complex flow and its acceptance scenarios"
+  default_prompt: "Use $map-behavior to map this flow and identify acceptance scenarios."

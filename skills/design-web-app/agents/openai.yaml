@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Web App Design"
+  short_description: "Refine browser workflows, states, and interactions"
+  default_prompt: "Use $design-web-app to refine this workflow and verify its important states in the browser."

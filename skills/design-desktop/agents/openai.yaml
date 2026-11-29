@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Desktop Design"
+  short_description: "Refine a desktop interface from your design brief"
+  default_prompt: "Use $design-desktop to refine this screen from my brief and check consistency with the app."

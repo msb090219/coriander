@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Website Design"
+  short_description: "Design public pages around real content and intent"
+  default_prompt: "Use $design-website to design this page from my brief and check the rendered result."

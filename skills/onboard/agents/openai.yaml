@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Onboard"
+  short_description: "Map a project and establish concise agent guidance"
+  default_prompt: "Use $onboard to inspect this project and propose concise project guidance without editing it."

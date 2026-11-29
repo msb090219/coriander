@@ -1,0 +1,13 @@
+{
+  "name": "coriander",
+  "description": "Robust, focused software development with one coding agent.",
+  "owner": {
+    "name": "Coriander contributors"
+  },
+  "plugins": [
+    {
+      "name": "coriander",
+      "source": "./"
+    }
+  ]
+}

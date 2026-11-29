@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Correct"
+  short_description: "Turn a demonstrated correction into a safeguard"
+  default_prompt: "Use $correct to address this recurring mistake with a focused, verified safeguard."

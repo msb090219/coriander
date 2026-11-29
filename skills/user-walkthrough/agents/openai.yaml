@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: User Walkthrough"
+  short_description: "Try a feature from several users' perspectives"
+  default_prompt: "Use $user-walkthrough to try this feature and bring me prioritized feedback for approval."

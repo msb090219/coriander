@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="coriander-workspace" content="preview-id">
+  <title>Project review</title>
+  <style>
+    body { margin: 0; background: #fff; color: #181818; font: 1rem/1.5 system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    .cw-layout, .cw-layout * { box-sizing: border-box; }
+    .cw-layout { --cw-line: #e5e5e5; --cw-hover: #f6f6f6; display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+    .cw-layout :focus-visible { outline: 2px solid #1f1f1f; outline-offset: -2px; }
+    .cw-sidebar { position: sticky; top: 0; height: 100vh; overflow: auto; align-self: start; padding: 1.25rem .7rem; border-inline-end: 1px solid var(--cw-line); }
+    .cw-sidebar h1 { margin: 0 .55rem .95rem; font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
+    .cw-nav { display: grid; gap: .15rem; }
+    .cw-layout :is(button, select) { font: inherit; }
+    .cw-row { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; border-radius: .35rem; }
+    .cw-row:hover { background: var(--cw-hover); }
+    .cw-row:has([aria-current="true"]) { background: #eee; }
+    .cw-layout .cw-item, .cw-layout .cw-more { min-height: 2.75rem; border: 0; border-radius: .35rem; background: transparent; color: inherit; cursor: pointer; }
+    .cw-layout .cw-item { min-width: 0; padding: .45rem .55rem; font-size: .875rem; text-align: start; overflow-wrap: anywhere; }
+    .cw-item[aria-current="true"] { font-weight: 650; }
+    .cw-layout .cw-more { width: 2.75rem; padding: 0; color: #595959; font-size: 1.25rem; }
+    .cw-more:hover, .cw-more[aria-expanded="true"] { background: #e6e6e6; color: #181818; }
+    .cw-switcher { display: none; }
+    .cw-switcher select { min-width: 0; width: 100%; min-height: 2.75rem; padding: .35rem .5rem; border: 1px solid #888; border-radius: .35rem; background: #fff; color: inherit; }
+    .cw-main { min-width: 0; padding: clamp(.85rem, 3vw, 2rem); }
+    .cw-header { padding-block-end: .7rem; border-bottom: 1px solid var(--cw-line); }
+    .cw-header h2 { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
+    .cw-menu { position: fixed; inset: auto; margin: 0; min-width: 12rem; max-width: calc(100vw - 1rem); padding: .25rem; border: 1px solid #d1d1d1; border-radius: .4rem; background: #fff; color: inherit; box-shadow: 0 3px 14px #0002; }
+    .cw-layout .cw-menu button { display: block; width: 100%; min-height: 2.75rem; padding: .35rem .55rem; border: 0; border-radius: .25rem; background: transparent; color: inherit; font-size: .875rem; text-align: start; cursor: pointer; }
+    .cw-menu button:hover { background: var(--cw-hover); }
+    .cw-layout .cw-menu button + button { border-top: 1px solid var(--cw-line); }
+    .cw-rename-dialog { width: min(24rem, calc(100% - 2rem)); padding: 1.2rem; border: 1px solid var(--cw-line); border-radius: .5rem; color: inherit; }
+    .cw-rename-dialog::backdrop { background: #0004; }
+    .cw-rename-dialog h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
+    .cw-rename-dialog p { margin: 0 0 .85rem; color: #595959; font-size: .875rem; }
+    .cw-rename-dialog label { display: block; font-size: .875rem; }
+    .cw-rename-dialog input { display: block; width: 100%; min-height: 2.75rem; margin-top: .25rem; padding: .4rem .55rem; border: 1px solid #888; border-radius: .35rem; font: inherit; }
+    .cw-rename-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .cw-rename-actions button { min-height: 2.75rem; padding: .35rem .8rem; border: 1px solid #888; border-radius: .35rem; background: #fff; color: #181818; cursor: pointer; }
+    .cw-rename-actions button[type="submit"] { border-color: #181818; background: #181818; color: #fff; }
+    .cw-rename-actions button[type="submit"]:focus-visible { outline-offset: 2px; }
+    .cw-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; color: #4a4a4a; font-size: .875rem; }
+    .cw-notice:has(span:not(:empty)), .cw-feedback:not(:empty) { margin: .4rem 0 0; overflow-wrap: anywhere; }
+    .cw-feedback:empty { margin: 0; }
+    .cw-layout .cw-undo { min-height: 2.75rem; padding: 0 .35rem; border: 0; border-radius: .25rem; background: transparent; color: #181818; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+    .cw-content { min-width: 0; padding-block-start: .9rem; }
+    .cw-content iframe { display: block; width: 100%; min-height: 26rem; border: 1px solid var(--cw-line); border-radius: .35rem; }
+    @media (max-width: 43rem) {
+      .cw-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      .cw-sidebar { position: static; height: auto; padding: .8rem; border-inline-end: 0; border-bottom: 1px solid var(--cw-line); }
+      .cw-sidebar h1 { margin: 0 0 .45rem; }
+      .cw-nav { display: none; }
+      .cw-switcher { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="cw-layout">
+  <aside class="cw-sidebar">
+    <h1>Project review</h1>
+    <nav class="cw-nav" aria-label="Artifacts"></nav>
+    <div class="cw-switcher">
+      <select id="cw-select" aria-label="Artifact" hidden></select>
+      <button class="cw-more" id="cw-mobile-more" type="button" popovertarget="cw-menu" aria-controls="cw-menu" aria-expanded="false" hidden>⋯</button>
+    </div>
+  </aside>
+  <main class="cw-main">
+    <header class="cw-header">
+      <h2 id="cw-title" tabindex="-1">Artifacts</h2>
+    </header>
+    <div class="cw-notice"><span id="cw-status" role="status"></span><button class="cw-undo" id="cw-undo" type="button" hidden>Undo</button></div>
+    <p class="cw-feedback" id="cw-feedback" role="status"></p>
+    <p id="cw-storage-message" role="status" hidden>Browser storage is unavailable. Workspace changes may reset when you reload.</p>
+    <p id="cw-empty">No artifacts in this workspace.</p>
+    <noscript>Enable JavaScript to switch between artifacts.</noscript>
+    <div class="cw-content" id="cw-content">
+      <!-- Artifacts start -->
+      <!-- Artifacts end -->
+    </div>
+  </main>
+  <div class="cw-menu" id="cw-menu" role="group" aria-label="Artifact actions" popover>
+    <button id="cw-copy" type="button">Copy link</button>
+    <button id="cw-rename" type="button">Rename</button>
+    <button id="cw-remove" type="button">Remove from workspace</button>
+  </div>
+  <dialog class="cw-rename-dialog" id="cw-rename-dialog" aria-labelledby="cw-rename-title" aria-describedby="cw-rename-description">
+    <form id="cw-rename-form">
+      <h2 id="cw-rename-title">Rename artifact</h2>
+      <p id="cw-rename-description">This name is saved in this browser.</p>
+      <label for="cw-rename-input">Artifact name</label>
+      <input id="cw-rename-input" type="text" required autofocus>
+      <div class="cw-rename-actions">
+        <button id="cw-rename-cancel" type="button">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<script>
+(() => {
+  const nav = document.querySelector('.cw-nav');
+  const picker = document.querySelector('#cw-select');
+  const mobileMore = document.querySelector('#cw-mobile-more');
+  const title = document.querySelector('#cw-title');
+  const menu = document.querySelector('#cw-menu');
+  const copy = document.querySelector('#cw-copy');
+  const rename = document.querySelector('#cw-rename');
+  const renameDialog = document.querySelector('#cw-rename-dialog');
+  const renameForm = document.querySelector('#cw-rename-form');
+  const renameInput = document.querySelector('#cw-rename-input');
+  const remove = document.querySelector('#cw-remove');
+  const undo = document.querySelector('#cw-undo');
+  const empty = document.querySelector('#cw-empty');
+  const status = document.querySelector('#cw-status');
+  const feedback = document.querySelector('#cw-feedback');
+  const storageMessage = document.querySelector('#cw-storage-message');
+  const workspace = document.querySelector('meta[name="coriander-workspace"]').content;
+  const storagePrefix = `coriander.preview.v1:${workspace}:`;
+  const namePrefix = `coriander.preview.names.v1:${workspace}:`;
+  const panels = [...document.querySelectorAll('#cw-content > [data-artifact]')];
+  const ids = new Set(panels.map(panel => panel.id));
+  if (ids.size !== panels.length || panels.some(panel => !panel.id || !panel.dataset.artifact.trim())) {
+    empty.textContent = 'Every artifact needs a unique ID and a title.';
+    return;
+  }
+
+  const entries = panels.map(panel => {
+    const row = document.createElement('div');
+    row.className = 'cw-row';
+    const button = document.createElement('button');
+    button.className = 'cw-item';
+    button.type = 'button';
+    button.setAttribute('aria-controls', panel.id);
+    const more = document.createElement('button');
+    more.className = 'cw-more';
+    more.type = 'button';
+    more.textContent = '⋯';
+    more.setAttribute('popovertarget', menu.id);
+    more.setAttribute('aria-controls', menu.id);
+    more.setAttribute('aria-expanded', 'false');
+    row.append(button, more);
+    const option = new Option('', panel.id);
+    const entry = { panel, row, button, more, option, name: panel.dataset.artifact, removed: false };
+    button.addEventListener('click', () => select(entry));
+    more.addEventListener('click', event => openMenu(event, entry));
+    try {
+      entry.removed = localStorage.getItem(storagePrefix + panel.id) === '1';
+      entry.name = localStorage.getItem(namePrefix + panel.id)?.trim() || entry.name;
+    } catch {
+      storageMessage.hidden = false;
+    }
+    showName(entry);
+    return entry;
+  });
+  let active;
+  let lastRemoved;
+  let menuEntry;
+  let menuTrigger;
+  let renameEntry;
+
+  function showName(entry) {
+    entry.button.textContent = entry.name;
+    entry.option.textContent = entry.name;
+    entry.more.setAttribute('aria-label', `Actions for ${entry.name}`);
+  }
+
+  function select(entry) {
+    active = entry;
+    title.textContent = entry?.name ?? 'Artifacts';
+    mobileMore.hidden = !entry;
+    mobileMore.setAttribute('aria-label', `Actions for ${entry?.name ?? 'artifact'}`);
+    for (const item of entries) {
+      item.panel.hidden = item !== entry;
+      item.button.setAttribute('aria-current', String(item === entry));
+    }
+    picker.value = entry?.panel.id ?? '';
+  }
+
+  function refresh(entry) {
+    const visible = entries.filter(item => !item.removed);
+    nav.replaceChildren(...visible.map(item => item.row));
+    picker.replaceChildren(...visible.map(item => item.option));
+    empty.hidden = visible.length > 0;
+    picker.hidden = visible.length === 0;
+    select(entry ?? visible[0]);
+  }
+
+  function setRemoved(entry, removed) {
+    entry.removed = removed;
+    try {
+      const key = storagePrefix + entry.panel.id;
+      if (removed) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    } catch {
+      storageMessage.hidden = false;
+    }
+  }
+
+  function openMenu(event, entry) {
+    event.preventDefault();
+    const trigger = event.currentTarget;
+    const sameTrigger = menuTrigger === trigger;
+    menu.hidePopover();
+    if (sameTrigger) return;
+    menuEntry = entry;
+    menuTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.focus({ preventScroll: true });
+    menu.showPopover({ source: trigger });
+    const anchor = trigger.getBoundingClientRect();
+    const { width, height } = menu.getBoundingClientRect();
+    const fitsBeside = anchor.right + width + 8 <= document.documentElement.clientWidth;
+    const fitsBelow = anchor.bottom + height + 4 <= innerHeight;
+    const stackedTop = fitsBelow ? anchor.bottom + 4 : anchor.top - height - 4;
+    const top = fitsBeside ? Math.min(anchor.top, innerHeight - height - 4) : stackedTop;
+    menu.style.left = `${fitsBeside ? anchor.right + 4 : Math.max(8, anchor.right - width)}px`;
+    menu.style.top = `${Math.max(4, top)}px`;
+    copy.focus({ preventScroll: true });
+  }
+
+  function focusArtifact(entry) {
+    const next = entry ? (picker.getClientRects().length ? picker : entry.button) : title;
+    next.focus();
+  }
+
+  mobileMore.addEventListener('click', event => openMenu(event, active));
+  menu.addEventListener('beforetoggle', event => {
+    if (event.newState === 'closed') {
+      menuTrigger.setAttribute('aria-expanded', 'false');
+      menuTrigger = undefined;
+      menuEntry = undefined;
+    }
+  });
+  window.addEventListener('resize', () => menu.hidePopover());
+  window.addEventListener('scroll', () => menu.hidePopover(), true);
+  picker.addEventListener('change', () => select(entries.find(item => item.panel.id === picker.value)));
+  nav.addEventListener('keydown', event => {
+    const buttons = [...nav.querySelectorAll('.cw-item')];
+    const index = buttons.indexOf(event.target);
+    const next = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: buttons.length - 1 };
+    if (index < 0 || !Object.hasOwn(next, event.key)) return;
+    event.preventDefault();
+    const button = buttons[(next[event.key] + buttons.length) % buttons.length];
+    button.click();
+    button.focus();
+  });
+  copy.addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.searchParams.set('artifact', menuEntry.panel.id);
+    menu.hidePopover();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = 'Local link copied.';
+    } catch {
+      feedback.textContent = `Could not copy automatically. Local link: ${url.href}`;
+    }
+  });
+  rename.addEventListener('click', () => {
+    renameEntry = menuEntry;
+    menu.hidePopover();
+    renameInput.value = renameEntry.name;
+    renameInput.setCustomValidity('');
+    renameDialog.showModal();
+    renameInput.select();
+  });
+  document.querySelector('#cw-rename-cancel').addEventListener('click', () => renameDialog.close());
+  renameInput.addEventListener('input', () => renameInput.setCustomValidity(''));
+  renameForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = renameInput.value.trim();
+    if (!name) {
+      renameInput.setCustomValidity('Enter an artifact name.');
+      renameInput.reportValidity();
+      return;
+    }
+    renameEntry.name = name;
+    showName(renameEntry);
+    if (renameEntry === active) select(active);
+    try {
+      const key = namePrefix + renameEntry.panel.id;
+      if (name === renameEntry.panel.dataset.artifact) localStorage.removeItem(key);
+      else localStorage.setItem(key, name);
+    } catch {
+      storageMessage.hidden = false;
+    }
+    renameDialog.close();
+    feedback.textContent = `Renamed to “${name}”.`;
+  });
+  remove.addEventListener('click', () => {
+    const visible = entries.filter(item => !item.removed);
+    lastRemoved = menuEntry;
+    const index = visible.indexOf(lastRemoved);
+    const neighbor = visible[index + 1] ?? visible[index - 1];
+    menu.hidePopover();
+    setRemoved(lastRemoved, true);
+    refresh(lastRemoved === active ? neighbor : active);
+    feedback.textContent = '';
+    status.textContent = `${lastRemoved.name} removed from this workspace.`;
+    undo.hidden = false;
+    focusArtifact(neighbor);
+  });
+  undo.addEventListener('click', () => {
+    setRemoved(lastRemoved, false);
+    refresh(active ?? lastRemoved);
+    status.textContent = `${lastRemoved.name} restored.`;
+    focusArtifact(lastRemoved);
+    lastRemoved = undefined;
+    undo.hidden = true;
+  });
+  const requested = new URL(location.href).searchParams.get('artifact');
+  const linked = entries.find(entry => entry.panel.id === requested && !entry.removed);
+  refresh(linked);
+  if (requested && !linked) feedback.textContent = 'This artifact is unavailable in the workspace.';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Release"
+  short_description: "Check readiness of a feature or final release"
+  default_prompt: "Use $release to check whether this candidate is ready to ship."

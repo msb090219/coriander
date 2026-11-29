@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coriander: Change"
+  short_description: "Plan, implement, or refactor and verify the result"
+  default_prompt: "Use $change to implement this change and verify the resulting behavior."
